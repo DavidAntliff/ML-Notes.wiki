@@ -1,0 +1,32 @@
+Sometimes it's useful to transfer data from Python to MATLAB/Octave or vice versa.
+
+## Python to Octave
+
+In some cases it is useful to copy data in Python to Octave. In Python, this data is likely to be in a `numpy.ndarray` (array) structure.
+
+### Copy & Paste
+
+You can use `x.tolist()` to print a Python numpy array in a format that can be pasted into the Octave REPL. However this only seems to work properly for one-dimensional arrays. Attempting to do this with matrices or multidimensional arrays does not work properly.
+
+### Export & Import
+
+This works for all numpy arrays. In Python, save the array to a file:
+
+    numpy.savetxt('x.mat', x)
+
+Then load into Octave with:
+
+    x = load('x')
+
+The `.mat` extension is implied if omitted.
+
+## Octave to Python
+
+To export an Octave matrix to Python, first export it as a `.mat` file:
+
+    save x.mat x
+
+Then import into Python with:
+
+    x = numpy.loadtxt('x.mat')
+
