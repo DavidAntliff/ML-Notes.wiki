@@ -18,7 +18,7 @@ Then load into Octave with:
 
     x = load('x.mat')
 
-In Octave 3.x, the `.mat` extension is implied if omitted. In Octave 4.x the filename must be specified precisely.
+In Octave 3.x, the `.mat` extension is implied if omitted. In some version of Octave 4.x the filename must be specified precisely. It's probably wise to be explicit and use the precise filename.
 
 ## Octave to Python
 
