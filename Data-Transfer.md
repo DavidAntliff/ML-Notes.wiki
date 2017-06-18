@@ -16,9 +16,9 @@ This works for all numpy arrays. In Python, save the array to a file:
 
 Then load into Octave with:
 
-    x = load('x')
+    x = load('x.mat')
 
-The `.mat` extension is implied if omitted.
+In Octave 3.x, the `.mat` extension is implied if omitted. In Octave 4.x the filename must be specified precisely.
 
 ## Octave to Python
 
