@@ -2,7 +2,7 @@ Sometimes it's useful to transfer data from Python to MATLAB/Octave or vice vers
 
 ## Python to Octave
 
-In some cases it is useful to copy data in Python to Octave. In Python, this data is likely to be in a `numpy.ndarray` (array) structure.
+In some cases it is useful to copy data in Python to Octave. In Python, this data is likely to be in a `np.ndarray` (array) structure.
 
 ### Copy & Paste
 
@@ -12,7 +12,7 @@ You can use `x.tolist()` to print a Python numpy array in a format that can be p
 
 This works for all numpy arrays. In Python, save the array to a file:
 
-    numpy.savetxt('x.mat', x)
+    np.savetxt('x.mat', x)
 
 Then load into Octave with:
 
@@ -28,5 +28,5 @@ To export an Octave matrix to Python, first export it as a `.mat` file:
 
 Then import into Python with:
 
-    x = numpy.loadtxt('x.mat')
+    x = np.loadtxt('x.mat')
 
