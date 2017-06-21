@@ -24,9 +24,8 @@ In Octave 3.x, the `.mat` extension is implied if omitted. In some version of Oc
 
 To export an Octave matrix to Python, first export it as a `.mat` file:
 
-    save x.mat x
+    save data.mat x -ascii
 
 Then import into Python with:
 
-    x = np.loadtxt('x.mat')
-
+    x = np.loadtxt('data.mat')
