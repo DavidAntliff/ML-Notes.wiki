@@ -22,6 +22,8 @@ Using `hold on` allows multiple plots to be drawn on the same figure (axes). How
       plot(x, sin(x / i), 'LineWidth', 2);
     end
 
+[[images/colouring_multiple_plots_1.png]]
+
 Of course colours can be manually specified with the format parameter, e.g. `-r` however this is problematic when programmatically drawing multiple plots.
 
 Instead, a colormap and index can be used:
@@ -32,6 +34,8 @@ Instead, a colormap and index can be used:
     for i = 1:10
       plot(x, sin(x / i), 'LineWidth', 2, 'color', col(i,:));
     end
+
+[[images/colouring_multiple_plots_2.png]]
 
 ## Plot Legend from Numerical Data
 
@@ -53,4 +57,4 @@ Try this technique instead:
     legendCell = cellstr(num2str(values', '%-d'));
     legend(legendCell);
 
-
+[[images/legend.png]]
