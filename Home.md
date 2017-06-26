@@ -40,6 +40,7 @@
 
 ## Python
 
+* [Numpy for MATLAB Users](https://docs.scipy.org/doc/numpy-dev/user/numpy-for-matlab-users.html)
 * [[Data Transfer]]
 * [[Cocktail Party Algorithm]]
 
