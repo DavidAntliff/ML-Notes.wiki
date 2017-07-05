@@ -14,6 +14,8 @@ A parameter of `-1` can be used with `np.reshape()` to automatically detect exis
 
     np.reshape(np.ones(3), (-1, 1))  # creates array of shape (3,1)
 
+This is a common source of problems in Python code and care needs to be taken to ensure the correct array dimension is used. Getting it wrong isn't always obvious either.
+
 ### Joining Arrays
 
 There are several functions for joining arrays in numpy, and none are quite as simple as MATLAB.
@@ -27,3 +29,9 @@ There are several functions for joining arrays in numpy, and none are quite as s
 ## Standard Deviation
 
 MATLAB's `std()` function uses the _unbiased_ estimator (N-1) whereas `np.std()` uses the _biased_ estimator by default (N). To make them equivalent (unbiased), use `np.std(X, ddof=1)`.
+
+## Equivalence to fminunc
+
+The [`fminunc`](https://octave.sourceforge.io/octave/function/fminunc.html) function in Octave performs the Broyden-Fletcher-Goldfarb-Shanno algorithm, which is (almost) equivalent to [`fmin_bfgs`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.fmin_bfgs.html#scipy.optimize.fmin_bfgs) in SciPy.
+
+A notable difference is that the Octave function takes a function pointer to a function that returns both the cost and the gradient. The SciPy function requires separate functions. See example [here](https://github.com/DavidAntliff/ML-Notes/blob/master/ex2/ex2.py#L130). Closures or the `args` parameter can be used to provide the training set data to the function. In particular, be careful that the theta array is handled correctly - it is passed to these functions in (N,) format, and the gradient is also returned in (N,) format.
