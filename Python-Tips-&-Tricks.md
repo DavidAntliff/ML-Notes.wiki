@@ -16,6 +16,17 @@ A parameter of `-1` can be used with `np.reshape()` to automatically detect exis
 
 This is a common source of problems in Python code and care needs to be taken to ensure the correct array dimension is used. Getting it wrong isn't always obvious either.
 
+#### Column Vectors
+
+The easiest way to write a column vector literal is to use this form:
+
+    >>> col_vec = np.array([[ 1, 2, 3, 4]]).T
+    >>> col_vec
+    array([[1],
+           [2],
+           [3],
+           [4]])
+
 ### Joining Arrays
 
 There are several functions for joining arrays in numpy, and none are quite as simple as MATLAB.
@@ -35,3 +46,44 @@ MATLAB's `std()` function uses the _unbiased_ estimator (N-1) whereas `np.std()`
 The [`fminunc`](https://octave.sourceforge.io/octave/function/fminunc.html) function in Octave performs the Broyden-Fletcher-Goldfarb-Shanno algorithm, which is (almost) equivalent to [`fmin_bfgs`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.fmin_bfgs.html#scipy.optimize.fmin_bfgs) in SciPy.
 
 A notable difference is that the Octave function takes a function pointer to a function that returns both the cost and the gradient. The SciPy function requires separate functions. See example [here](https://github.com/DavidAntliff/ML-Notes/blob/master/ex2/ex2.py#L130). Closures or the `args` parameter can be used to provide the training set data to the function. In particular, be careful that the theta array is handled correctly - it is passed to these functions in (N,) format, and the gradient is also returned in (N,) format.
+
+### Slicing using arrays
+
+Numpy performs 2D array (matrix) slicing differently to Octave. For example, in Octave, you can do this:
+
+    >> A = eye(4);
+    >> A(2:3, 2:3) = 2 * ones(2, 2)
+    A =
+    
+      1  0  0  0
+      0  2  2  0
+      0  2  2  0
+      0  0  0  1
+
+But indexing by arrays in numpy selects the diagonal instead:
+
+    >>> A = np.eye(4)
+    >>> A[np.arange(4), np.arange(4)]
+    array([ 1.,  1.,  1.,  1.])
+
+One way to handle this is to use an [open mesh](https://docs.scipy.org/doc/numpy/reference/generated/numpy.ix_.html):
+
+    >>> ix = np.ix_(np.arange(4), np.arange(4))
+    >>> A[ix]
+    array([[ 1.,  0.,  0.,  0.],
+           [ 0.,  1.,  0.,  0.],
+           [ 0.,  0.,  1.,  0.],
+           [ 0.,  0.,  0.,  1.]])
+
+Then the assignment can be implemented as:
+
+    >>> ix = np.ix_(np.arange(1, 3), np.arange(1, 3))
+    >>> A[ix] = 2 * np.ones((2, 2))
+    >>> A
+    array([[ 1.,  0.,  0.,  0.],
+           [ 0.,  2.,  2.,  0.],
+           [ 0.,  2.,  2.,  0.],
+           [ 0.,  0.,  0.,  1.]])
+
+[More info](https://stackoverflow.com/a/30020227/143397).
+
