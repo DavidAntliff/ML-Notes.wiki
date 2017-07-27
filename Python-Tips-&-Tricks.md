@@ -96,3 +96,8 @@ Then the assignment can be implemented as:
 
 [More info](https://stackoverflow.com/a/30020227/143397).
 
+### Norm
+
+Octave (and MATLAB) use the L2 Norm by default (Largest Singular Value) whereas numpy [defaults](https://docs.scipy.org/doc/numpy/reference/generated/numpy.linalg.norm.html) to using the Frobenius norm on matrices (and vectors, even through the docs say otherwise). To ensure numpy uses the same L2-norm calculation:
+
+    np.linalg.norm(X, ord=2)
