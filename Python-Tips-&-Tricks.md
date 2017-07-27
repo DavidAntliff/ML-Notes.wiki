@@ -16,6 +16,11 @@ A parameter of `-1` can be used with `np.reshape()` to automatically detect exis
 
 This is a common source of problems in Python code and care needs to be taken to ensure the correct array dimension is used. Getting it wrong isn't always obvious either.
 
+Another trick to add a dimension is to use:
+
+    v = np.array([1, 2, 3, 4])  # shape (4,)
+    v[:, None]  # shape (4,1)
+
 #### Column Vectors
 
 The easiest way to write a column vector literal is to use this form:
@@ -26,6 +31,10 @@ The easiest way to write a column vector literal is to use this form:
            [2],
            [3],
            [4]])
+
+Alternatively, using the `[:, None]` trick:
+
+    >>> col_vec = np.array([1, 2, 3, 4])[:, None]
 
 ### Joining Arrays
 
