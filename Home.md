@@ -49,3 +49,7 @@
 ## Other Courses
 
 * [DataCamp](https://www.datacamp.com)
+
+## Books
+
+* [The Nature of Code](http://natureofcode.com/)
